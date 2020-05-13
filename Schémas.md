@@ -1,1 +1,1 @@
-https://github.com/flosalpietro/adminSys/blob/master/schemas.png
+[Schéma](https://github.com/flosalpietro/adminSys/blob/master/Rapports/schemas.pdf)
