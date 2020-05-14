@@ -42,9 +42,10 @@ docker run -d -p 3306:3306 <nom>
 # Client
 ## dig
 Il vous faut télécharger l'image depuis internet grâce à cet commande :  sudo docker pull tutum/dnsutils . Ensuite vous devez créer le container de la sorte : docker run -dit --network <nom du reseau> --ip 172.16.1.5 tutum/dnsutils (l'ip dépend évidemment du réseau que vous avez créé)
-# Création du réseau interne
-Pour créer le réseau interne, vous devez exécuter cette commande : docker network create --driver bridge --subnet=172.16.1.0/24 --gateway=172.16.1.254 <nom du reseau> (les ip dépendent évidemment du réseau que vous voulez créer)
 ## curl
 Il vous faut télécharger l'image depuis internet grâce à: docker pull curlimages/curl
 Ensuite, il vous faut lancer un container curl et lui spécifier l'adresse de l'hôte comme ceci:
 docker run -it --name clientcurl --network <nom du reseau> --ip 172.16.1.6 --rm  curlimages/curl:7.70.0 -L -v  172.16.1.1:80 (les ip dépendent évidemment du réseau que vous voulez créer)
+# Création du réseau interne
+Pour créer le réseau interne, vous devez exécuter cette commande : docker network create --driver bridge --subnet=172.16.1.0/24 --gateway=172.16.1.254 <nom du reseau> (les ip dépendent évidemment du réseau que vous voulez créer)
+
