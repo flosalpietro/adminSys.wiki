@@ -12,6 +12,8 @@ Il faut build une image sur base du dossier [confResolvResystit](https://github.
 
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -dit --network "nom du reseau" --ip 172.16.1.3 "nom de l'image" (l'ip dépend évidemment du réseau que vous avez créé)
+### Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à vous connecter au client dig grâce à la commande _sudo docker exec -it "nom container" /bin/bash_ . Une fois dedans, je vous invite à tester une requête dig vers le résolveur,  par exemple _dig @172.16.1.3 www.google.com_ 
 ## SOA interne
 ### Configuration
 Pour configurer le dns interne,  vous devez télécharger le dossier [confDnsIntResystit](https://github.com/flosalpietro/adminSys/tree/master/Config/Vps%20.122/confDnsIntResystit). Une fois dedans, vous y trouverez le fichier [db.woodytoys.be](https://github.com/flosalpietro/adminSys/blob/master/Config/Vps%20.122/confDnsIntResystit/db.woodytoys.be) qui est le fichier de zone interne, ainsi que [named.conf](https://github.com/flosalpietro/adminSys/blob/master/Config/Vps%20.122/confDnsIntResystit/named.conf) qui est le fichier de configuration globale.
@@ -21,6 +23,8 @@ Il faut build une image sur base du dossier [confDnsIntResystit](https://github.
 
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -dit --network "nom du reseau" --ip 172.16.1.4 "nom de l'image"(l'ip dépend évidemment du réseau que vous avez créé)
+### Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à vous connecter au client dig grâce à la commande _sudo docker exec -it "nom container" /bin/bash_ . Une fois dedans, je vous invite à tester une requête dig vers le soa _dig @172.16.1.4 local.woodytoys.be_ 
 # Web
 Nous avons choisi d'utiliser un serveur apache.
 ##  Configuration
