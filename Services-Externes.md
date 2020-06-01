@@ -39,11 +39,11 @@ Pour modifier la configuration du serveur, vous devez télécharger le dossier [
 ## Installation 
 Il faut build une image sur base du dossier [confDnsExtResystit](https://github.com/flosalpietro/adminSys/tree/master/Config/Vps%20.163/confDnsExtResystit) pour ce faire : 
 * docker build -t "nom d'image" confDnsExtResystit
-## Controle
-Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à tester une commande dig d'abord sur votre serveur dns, et ensuite une commande dig globale pour vérifier que votre dns est bien répertorié.
 
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -d -p 53:53/udp "nom d'image"
+## Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à tester une commande dig d'abord sur votre serveur dns, et ensuite une commande dig globale pour vérifier que votre dns est bien répertorié.
 # Mail
 Pour le mail, nous avons choisi d'utiliser postfix et dovecot.
 ## Installation
