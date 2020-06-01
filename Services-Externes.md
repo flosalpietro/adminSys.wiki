@@ -29,12 +29,13 @@ Il faut build une image sur base du dossier [db](https://github.com/flosalpietro
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -d -p 3306:3306 "nom d'image"
 # DNS externe
-Pour notre dns9, nous avons choisi d'utiliser bind9.
+Pour notre dns, nous avons choisi d'utiliser bind9.
 ## Configuration
 Pour modifier la configuration du serveur, vous devez télécharger le dossier [confDnsExtResystit](https://github.com/flosalpietro/adminSys/tree/master/Config/Vps%20.163/confDnsExtResystit). Une fois dans ce dossier, vous y trouverez le fichier [db.wt1-10.ephec-ti.be](https://github.com/flosalpietro/adminSys/blob/master/Config/Vps%20.163/confDnsExtResystit/db.wt1-10.ephec-ti.be) qui contient le fichier de zone, ainsi que le fichier de configuration du serveur [named.conf](https://github.com/flosalpietro/adminSys/blob/master/Config/Vps%20.163/confDnsExtResystit/named.conf)
 ## Installation 
 Il faut build une image sur base du dossier [confDnsExtResystit](https://github.com/flosalpietro/adminSys/tree/master/Config/Vps%20.163/confDnsExtResystit) pour ce faire : 
-* docker build -t <nom d'image> confDnsExtResystit
+* docker build -t "nom d'image" confDnsExtResystit
+
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -d -p 53:53/udp "nom d'image"
 # Mail
