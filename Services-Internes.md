@@ -35,7 +35,8 @@ Il faut build une image sur base du dossier  pour ce faire :
 
 Ensuite, vous devez créer le container tout en le mettant de la réseau privé que nous avons créé: 
 * docker run -dit --network "nom reseau" --ip 172.16.1.1 "nom image"(l'ip dépend évidemment du réseau que vous avez créé)
-
+### Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à vous connecter au client dig grâce à la commande _sudo docker exec -it "nom container" /bin/bash_ . Une fois dedans, je vous invite à tester le site avec lynx de la sorte _lynx local.woodytoys.be_
 
 # Client interne
 ## Client dig/lynx
@@ -46,3 +47,7 @@ Il vous faut télécharger l'image depuis internet grâce à cet commande :
 
 Ensuite vous devez créer le container de la sorte : 
 * docker run -dit --network "nom du reseau" --ip 172.16.1.5 tutum/dnsutils (l'ip dépend évidemment du réseau que vous avez créé)
+
+Ensuite vous devez rentrer dans le container pour y installer lynx, exécuter les deux commandes dans cet ordre:
+* sudo docker exec. -it "nom container" /bin/bash
+* apt-get install lynx
