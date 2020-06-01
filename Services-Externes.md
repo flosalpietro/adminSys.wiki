@@ -18,6 +18,8 @@ Il faut build une image sur base du dossier [confWebExtb2b](https://github.com/f
 
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -d -p 80:80 "nom d'image"
+## Controle
+Pour contrôler et vérifier que les serveurs web fonctionnent, tout d'abord s'assurer que les containers tournent bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à vous rendre sur l'adresse ip de votre serveur de la sorte _ip:80_ sur votre navigateur et vérifier votre site.
 # Base de données
 Pour ce projet, nous utilisons une base de données de type mysql.
 ## Configuration
@@ -28,6 +30,8 @@ Il faut build une image sur base du dossier [db](https://github.com/flosalpietro
 
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -d -p 3306:3306 "nom d'image"
+## Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ .
 # DNS externe
 Pour notre dns, nous avons choisi d'utiliser bind9.
 ## Configuration
@@ -35,6 +39,8 @@ Pour modifier la configuration du serveur, vous devez télécharger le dossier [
 ## Installation 
 Il faut build une image sur base du dossier [confDnsExtResystit](https://github.com/flosalpietro/adminSys/tree/master/Config/Vps%20.163/confDnsExtResystit) pour ce faire : 
 * docker build -t "nom d'image" confDnsExtResystit
+## Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à tester une commande dig d'abord sur votre serveur dns, et ensuite une commande dig globale pour vérifier que votre dns est bien répertorié.
 
 Ensuite, vous devez créer le container de la sorte: 
 * docker run -d -p 53:53/udp "nom d'image"
@@ -46,3 +52,5 @@ Vous devez télécharger le dossier [mail](https://github.com/flosalpietro/admin
 ## Ajout d'utilisateur
 Pour ajouter des utilisateurs, il suffit de faire la commande suivante:
 * sudo ./setup.sh email add "user@domain" "password"
+## Controle
+Pour contrôler et vérifier que votre serveur fonctionne, vérifier que le container tourne bien bien grâce à la commande _sudo docker ps_ . Ensuite, je vous invite à créer un utilisateur et ensuite vous y connecter grâce à Thunderbird pour vérifier que vous parvenez bien à recevoir et envoyer des mails.
